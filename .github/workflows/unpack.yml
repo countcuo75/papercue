@@ -1,0 +1,27 @@
+name: Unpack T0 Scaffold
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip scaffold to repo root
+        run: |
+          unzip -o papercue-t0-scaffold.zip
+          cp -r papercue/. .
+          rm -rf papercue papercue-t0-scaffold.zip .github/workflows/ci.yml
+      - name: Run backend tests
+        working-directory: backend
+        run: |
+          pip install -r requirements.txt
+          pytest -v
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: extract PaperCue T0 scaffold"
+          git push
