@@ -1,4 +1,4 @@
-name: Unpack T0 Scaffold
+name: Unpack Update
 on:
   workflow_dispatch:
 permissions:
@@ -11,11 +11,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Unzip scaffold to repo root
+      - name: Unzip update to repo root
         run: |
-          unzip -o papercue-t0-scaffold.zip
+          unzip -o papercue-t1-update.zip
           cp -r papercue/. .
-          rm -rf papercue papercue-t0-scaffold.zip .github/workflows/ci.yml
+          rm -rf papercue papercue-t1-update.zip .github/workflows/ci.yml
       - name: Run backend tests
         working-directory: backend
         run: |
@@ -26,5 +26,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "chore: extract PaperCue T0 scaffold"
+          git commit -m "chore: apply PaperCue T1 PDF & database layer"
           git push
