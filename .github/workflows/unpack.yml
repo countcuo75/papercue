@@ -13,9 +13,9 @@ jobs:
           python-version: "3.11"
       - name: Unzip update to repo root
         run: |
-          unzip -o papercue-t2-t3-update.zip
+          unzip -o papercue-t4-t6-update.zip
           cp -r papercue/. .
-          rm -rf papercue papercue-t2-t3-update.zip .github/workflows/ci.yml
+          rm -rf papercue papercue-t4-t6-update.zip .github/workflows/ci.yml
       - name: Run backend tests
         working-directory: backend
         run: |
@@ -26,5 +26,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "chore: apply PaperCue T2/T3 router queue & golden formulas"
+          git commit -m "chore: complete PaperCue T4-T6 & T7 acceptance checklist"
           git push
