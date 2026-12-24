@@ -110,3 +110,45 @@ class MindmapSuggestResponse(BaseModel):
     request_id: str
     nodes: list[MindmapSuggestedNode]
     edges: list[MindmapSuggestedEdge]
+
+
+class PaperParseRequest(BaseModel):
+    request_id: str
+    filename: str = "paper.pdf"
+    pdf_base64: str
+
+
+class PaperParsePage(BaseModel):
+    page: int
+    char_count: int
+    text_preview: str
+
+
+class PaperParseSymbol(BaseModel):
+    latex_symbol: str
+    meaning: str
+    defined_page: int
+
+
+class PaperParseDiagram(BaseModel):
+    page: int
+    figure_label: str
+    caption_text: str
+
+
+class PaperParseEquation(BaseModel):
+    page: int
+    equation_label: str
+    snippet: str
+
+
+class PaperParseResponse(BaseModel):
+    request_id: str
+    filename: str
+    title: str
+    sha256: str
+    page_count: int
+    pages: list[PaperParsePage]
+    symbols: list[PaperParseSymbol]
+    diagrams: list[PaperParseDiagram]
+    equations: list[PaperParseEquation]

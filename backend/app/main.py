@@ -1,7 +1,8 @@
+import base64
 import json
 from typing import AsyncGenerator
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import StreamingResponse
 
 from app.schemas.models import (
@@ -10,10 +11,13 @@ from app.schemas.models import (
     FormulaDeriveRequest,
     MindmapSuggestRequest,
     MindmapSuggestResponse,
+    PaperParseRequest,
+    PaperParseResponse,
     TermExplainRequest,
     TermExplainResponse,
 )
 from app.services.llm_adapter import MockLlmAdapter
+from app.services.pdf_parser import parse_pdf_bytes
 
 app = FastAPI(title="PaperCue Backend API", version="0.1.0")
 adapter = MockLlmAdapter()
@@ -50,3 +54,21 @@ def explain_term(req: TermExplainRequest) -> TermExplainResponse:
 @app.post("/api/v1/mindmap/suggest", response_model=MindmapSuggestResponse)
 def suggest_mindmap(req: MindmapSuggestRequest) -> MindmapSuggestResponse:
     return adapter.suggest_mindmap(req)
+
+
+@app.post("/api/v1/papers/parse", response_model=PaperParseResponse)
+def parse_paper(req: PaperParseRequest) -> PaperParseResponse:
+    try:
+        pdf_bytes = base64.b64decode(req.pdf_base64, validate=True)
+        parsed = parse_pdf_bytes(pdf_bytes, filename=req.filename)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=400,
+            detail={
+                "error_code": "INVALID_PDF",
+                "message": str(exc),
+                "retryable": False,
+                "request_id": req.request_id,
+            },
+        ) from exc
+    return PaperParseResponse(request_id=req.request_id, **parsed)
