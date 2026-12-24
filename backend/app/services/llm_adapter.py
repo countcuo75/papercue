@@ -10,44 +10,17 @@ from app.schemas.models import (
     TermExplainRequest,
     TermExplainResponse,
 )
-from app.services.sympy_verify import check_equivalence
+from app.services.formula_agent import FormulaAgent
 
 
 class MockLlmAdapter:
     """Deterministic mock adapter for local dev, unit tests, and CI without API keys."""
 
+    def __init__(self) -> None:
+        self._formula_agent = FormulaAgent()
+
     def derive_formula_events(self, req: FormulaDeriveRequest) -> list[tuple[str, dict]]:
-        events: list[tuple[str, dict]] = []
-        events.append(
-            (
-                "symbols_bound",
-                {
-                    "symbols": [
-                        s.model_dump() for s in req.known_symbols
-                    ]
-                    or [{"latex_symbol": "x", "meaning": "input variable", "shape_or_unit": "scalar"}]
-                },
-            )
-        )
-        step_1 = {
-            "step_index": 1,
-            "hint_text": "先确认公式左侧的目标量与右侧归一化因子。",
-            "derivation_latex": "(x + 1)^2 = x^2 + 2*x + 1",
-            "explanation": "展开二次项以观察交叉项贡献。",
-            "assumptions": ["变量为实数域上的可微标量"],
-        }
-        events.append(("step", step_1))
-
-        if req.verify_with_cas:
-            status, note = check_equivalence("(x + 1)^2", "x^2 + 2*x + 1")
-            events.append(
-                ("cas_check", {"step_index": 1, "result": status, "note": note})
-            )
-
-        events.append(
-            ("done", {"request_id": req.request_id, "verify_status": "VERIFIED"})
-        )
-        return events
+        return self._formula_agent.derive_events(req)
 
     def explain_diagram(self, req: DiagramExplainRequest) -> DiagramExplainResponse:
         return DiagramExplainResponse(

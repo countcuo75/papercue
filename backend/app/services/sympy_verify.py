@@ -7,31 +7,16 @@ CheckStatus = Literal["EQUIVALENT", "NON_EQUIVALENT", "UNSUPPORTED", "SKIPPED"]
 
 # Strict allowlist for safe arithmetic/algebraic expression verification
 _ALLOWED_EXPR_RE = re.compile(r"^[0-9a-zA-Z_+\-*/^().,\s]+$")
-_FORBIDDEN_TOKENS = (
-    "__",
-    "import",
-    "eval",
-    "exec",
-    "open",
-    "os",
-    "sys",
-    "subprocess",
-    "lambda",
-    "getattr",
-    "setattr",
-    "delattr",
-    "globals",
-    "locals",
-    "class",
-    "def",
+_FORBIDDEN_WORD_RE = re.compile(
+    r"\b(?:import|eval|exec|open|os|sys|subprocess|lambda|getattr|setattr|delattr|globals|locals|class|def)\b",
+    re.IGNORECASE,
 )
 
 
 def _is_safe_expression(expr: str) -> bool:
     if not expr or len(expr) > 200:
         return False
-    lowered = expr.lower()
-    if any(tok in lowered for tok in _FORBIDDEN_TOKENS):
+    if "__" in expr or _FORBIDDEN_WORD_RE.search(expr):
         return False
     return bool(_ALLOWED_EXPR_RE.match(expr))
 

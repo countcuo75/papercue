@@ -1,0 +1,142 @@
+[
+  {
+    "id": "F01",
+    "topic": "algebra",
+    "lhs": "(x + 1)^2",
+    "rhs": "x^2 + 2*x + 1",
+    "expected": "EQUIVALENT"
+  },
+  {
+    "id": "F02",
+    "topic": "algebra",
+    "lhs": "(a - b)*(a + b)",
+    "rhs": "a^2 - b^2",
+    "expected": "EQUIVALENT"
+  },
+  {
+    "id": "F03",
+    "topic": "algebra",
+    "lhs": "(x + y)^3",
+    "rhs": "x^3 + 3*x^2*y + 3*x*y^2 + y^3",
+    "expected": "EQUIVALENT"
+  },
+  {
+    "id": "F04",
+    "topic": "trig",
+    "lhs": "sin(x)^2 + cos(x)^2",
+    "rhs": "1",
+    "expected": "EQUIVALENT"
+  },
+  {
+    "id": "F05",
+    "topic": "trig",
+    "lhs": "sin(2*x)",
+    "rhs": "2*sin(x)*cos(x)",
+    "expected": "EQUIVALENT"
+  },
+  {
+    "id": "F06",
+    "topic": "trig",
+    "lhs": "cos(2*x)",
+    "rhs": "cos(x)^2 - sin(x)^2",
+    "expected": "EQUIVALENT"
+  },
+  {
+    "id": "F07",
+    "topic": "exp_log",
+    "lhs": "exp(a + b)",
+    "rhs": "exp(a)*exp(b)",
+    "expected": "EQUIVALENT"
+  },
+  {
+    "id": "F08",
+    "topic": "exp_log",
+    "lhs": "exp(a - b)",
+    "rhs": "exp(a)/exp(b)",
+    "expected": "EQUIVALENT"
+  },
+  {
+    "id": "F09",
+    "topic": "attention",
+    "lhs": "q*k / sqrt(d)",
+    "rhs": "(q/sqrt(d))*k",
+    "expected": "EQUIVALENT"
+  },
+  {
+    "id": "F10",
+    "topic": "normalization",
+    "lhs": "(x - mu) / sqrt(v + e)",
+    "rhs": "x/sqrt(v + e) - mu/sqrt(v + e)",
+    "expected": "EQUIVALENT"
+  },
+  {
+    "id": "F11",
+    "topic": "loss",
+    "lhs": "0.5*(y - p)^2",
+    "rhs": "(y^2 - 2*y*p + p^2)/2",
+    "expected": "EQUIVALENT"
+  },
+  {
+    "id": "F12",
+    "topic": "regularization",
+    "lhs": "l*(w1^2 + w2^2)",
+    "rhs": "l*w1^2 + l*w2^2",
+    "expected": "EQUIVALENT"
+  },
+  {
+    "id": "F13",
+    "topic": "fraction",
+    "lhs": "1/a + 1/b",
+    "rhs": "(a + b)/(a*b)",
+    "expected": "EQUIVALENT"
+  },
+  {
+    "id": "F14",
+    "topic": "probability",
+    "lhs": "p*(1 - p)",
+    "rhs": "p - p^2",
+    "expected": "EQUIVALENT"
+  },
+  {
+    "id": "F15",
+    "topic": "gradient",
+    "lhs": "(x + h)^2 - x^2",
+    "rhs": "2*x*h + h^2",
+    "expected": "EQUIVALENT"
+  },
+  {
+    "id": "N01",
+    "topic": "algebra_bug",
+    "lhs": "(x + 1)^2",
+    "rhs": "x^2 + 1",
+    "expected": "NON_EQUIVALENT"
+  },
+  {
+    "id": "N02",
+    "topic": "trig_bug",
+    "lhs": "sin(x)^2 - cos(x)^2",
+    "rhs": "1",
+    "expected": "NON_EQUIVALENT"
+  },
+  {
+    "id": "N03",
+    "topic": "attention_bug",
+    "lhs": "q*k / sqrt(d)",
+    "rhs": "q*k / d",
+    "expected": "NON_EQUIVALENT"
+  },
+  {
+    "id": "N04",
+    "topic": "loss_bug",
+    "lhs": "0.5*(y - p)^2",
+    "rhs": "(y - p)^2",
+    "expected": "NON_EQUIVALENT"
+  },
+  {
+    "id": "N05",
+    "topic": "fraction_bug",
+    "lhs": "1/a + 1/b",
+    "rhs": "1/(a + b)",
+    "expected": "NON_EQUIVALENT"
+  }
+]
