@@ -102,7 +102,7 @@ class TestPaperCueBackend(unittest.TestCase):
             json={
                 "request_id": "req-4",
                 "paper_id": "p1",
-                "new_note_text": "Scaled dot-product reduces softmax saturation",
+                "new_note_text": "Scaled dot-product attention reduces softmax saturation",
                 "other_paper_nodes": [
                     {"node_id": "n0", "dimension": "METHOD", "title": "Additive Attention"}
                 ],
