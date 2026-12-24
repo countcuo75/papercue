@@ -1,0 +1,8 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - PAPERCUE_LLM_MODE=mock
+    restart: unless-stopped
